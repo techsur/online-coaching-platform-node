@@ -1,0 +1,1021 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: learner-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: learner-web
+  template:
+    metadata:
+      labels:
+        app: learner-web
+    spec:
+      containers:
+        - name: learner-web
+          image: registry.example.com/ocp/learner-web:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 80
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: learner-web
+spec:
+  selector:
+    app: learner-web
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platform-admin-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: platform-admin-web
+  template:
+    metadata:
+      labels:
+        app: platform-admin-web
+    spec:
+      containers:
+        - name: platform-admin-web
+          image: registry.example.com/ocp/platform-admin-web:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 80
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: platform-admin-web
+spec:
+  selector:
+    app: platform-admin-web
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: institute-admin-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: institute-admin-web
+  template:
+    metadata:
+      labels:
+        app: institute-admin-web
+    spec:
+      containers:
+        - name: institute-admin-web
+          image: registry.example.com/ocp/institute-admin-web:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 80
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: institute-admin-web
+spec:
+  selector:
+    app: institute-admin-web
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: learner-bff
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: learner-bff
+  template:
+    metadata:
+      labels:
+        app: learner-bff
+    spec:
+      containers:
+        - name: learner-bff
+          image: registry.example.com/ocp/learner-bff:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8093
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8093
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8093
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: learner-bff
+spec:
+  selector:
+    app: learner-bff
+  ports:
+    - port: 8093
+      targetPort: 8093
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platform-admin-bff
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: platform-admin-bff
+  template:
+    metadata:
+      labels:
+        app: platform-admin-bff
+    spec:
+      containers:
+        - name: platform-admin-bff
+          image: registry.example.com/ocp/platform-admin-bff:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8095
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8095
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8095
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: platform-admin-bff
+spec:
+  selector:
+    app: platform-admin-bff
+  ports:
+    - port: 8095
+      targetPort: 8095
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: institute-admin-bff
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: institute-admin-bff
+  template:
+    metadata:
+      labels:
+        app: institute-admin-bff
+    spec:
+      containers:
+        - name: institute-admin-bff
+          image: registry.example.com/ocp/institute-admin-bff:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8096
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8096
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8096
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: institute-admin-bff
+spec:
+  selector:
+    app: institute-admin-bff
+  ports:
+    - port: 8096
+      targetPort: 8096
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mobile-bff
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mobile-bff
+  template:
+    metadata:
+      labels:
+        app: mobile-bff
+    spec:
+      containers:
+        - name: mobile-bff
+          image: registry.example.com/ocp/mobile-bff:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8094
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8094
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8094
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mobile-bff
+spec:
+  selector:
+    app: mobile-bff
+  ports:
+    - port: 8094
+      targetPort: 8094
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+        - name: api-gateway
+          image: registry.example.com/ocp/api-gateway:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 9090
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 9090
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 9090
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+spec:
+  selector:
+    app: api-gateway
+  ports:
+    - port: 9090
+      targetPort: 9090
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: identity-service
+  template:
+    metadata:
+      labels:
+        app: identity-service
+    spec:
+      containers:
+        - name: identity-service
+          image: registry.example.com/ocp/identity-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8081
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: identity-service
+spec:
+  selector:
+    app: identity-service
+  ports:
+    - port: 8081
+      targetPort: 8081
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: account-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: account-service
+  template:
+    metadata:
+      labels:
+        app: account-service
+    spec:
+      containers:
+        - name: account-service
+          image: registry.example.com/ocp/account-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8082
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8082
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8082
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: account-service
+spec:
+  selector:
+    app: account-service
+  ports:
+    - port: 8082
+      targetPort: 8082
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tenant-management-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tenant-management-service
+  template:
+    metadata:
+      labels:
+        app: tenant-management-service
+    spec:
+      containers:
+        - name: tenant-management-service
+          image: registry.example.com/ocp/tenant-management-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8083
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8083
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8083
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tenant-management-service
+spec:
+  selector:
+    app: tenant-management-service
+  ports:
+    - port: 8083
+      targetPort: 8083
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: course-catalog-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: course-catalog-service
+  template:
+    metadata:
+      labels:
+        app: course-catalog-service
+    spec:
+      containers:
+        - name: course-catalog-service
+          image: registry.example.com/ocp/course-catalog-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8084
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8084
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8084
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: course-catalog-service
+spec:
+  selector:
+    app: course-catalog-service
+  ports:
+    - port: 8084
+      targetPort: 8084
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: learning-content-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: learning-content-service
+  template:
+    metadata:
+      labels:
+        app: learning-content-service
+    spec:
+      containers:
+        - name: learning-content-service
+          image: registry.example.com/ocp/learning-content-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8085
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8085
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8085
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: learning-content-service
+spec:
+  selector:
+    app: learning-content-service
+  ports:
+    - port: 8085
+      targetPort: 8085
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: live-class-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: live-class-service
+  template:
+    metadata:
+      labels:
+        app: live-class-service
+    spec:
+      containers:
+        - name: live-class-service
+          image: registry.example.com/ocp/live-class-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8086
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8086
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8086
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: live-class-service
+spec:
+  selector:
+    app: live-class-service
+  ports:
+    - port: 8086
+      targetPort: 8086
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enrollment-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: enrollment-service
+  template:
+    metadata:
+      labels:
+        app: enrollment-service
+    spec:
+      containers:
+        - name: enrollment-service
+          image: registry.example.com/ocp/enrollment-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8087
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8087
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8087
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enrollment-service
+spec:
+  selector:
+    app: enrollment-service
+  ports:
+    - port: 8087
+      targetPort: 8087
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: billing-service
+  template:
+    metadata:
+      labels:
+        app: billing-service
+    spec:
+      containers:
+        - name: billing-service
+          image: registry.example.com/ocp/billing-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8088
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8088
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8088
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: billing-service
+spec:
+  selector:
+    app: billing-service
+  ports:
+    - port: 8088
+      targetPort: 8088
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notification-service
+  template:
+    metadata:
+      labels:
+        app: notification-service
+    spec:
+      containers:
+        - name: notification-service
+          image: registry.example.com/ocp/notification-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8089
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8089
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8089
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-service
+spec:
+  selector:
+    app: notification-service
+  ports:
+    - port: 8089
+      targetPort: 8089
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tenant-access-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tenant-access-service
+  template:
+    metadata:
+      labels:
+        app: tenant-access-service
+    spec:
+      containers:
+        - name: tenant-access-service
+          image: registry.example.com/ocp/tenant-access-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8090
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tenant-access-service
+spec:
+  selector:
+    app: tenant-access-service
+  ports:
+    - port: 8090
+      targetPort: 8090
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reporting-analytics-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reporting-analytics-service
+  template:
+    metadata:
+      labels:
+        app: reporting-analytics-service
+    spec:
+      containers:
+        - name: reporting-analytics-service
+          image: registry.example.com/ocp/reporting-analytics-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8091
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8091
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8091
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reporting-analytics-service
+spec:
+  selector:
+    app: reporting-analytics-service
+  ports:
+    - port: 8091
+      targetPort: 8091
+      name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-indexing-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: search-indexing-service
+  template:
+    metadata:
+      labels:
+        app: search-indexing-service
+    spec:
+      containers:
+        - name: search-indexing-service
+          image: registry.example.com/ocp/search-indexing-service:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: platform-runtime-config
+            - secretRef:
+                name: platform-runtime-secrets
+          ports:
+            - containerPort: 8092
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8092
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8092
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: search-indexing-service
+spec:
+  selector:
+    app: search-indexing-service
+  ports:
+    - port: 8092
+      targetPort: 8092
+      name: http
+

@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  learner-web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/frontend-static.Dockerfile
+      args:
+        WORKSPACE_PATH: ${LEARNER_WEB_WORKSPACE:-frontend/learner-web}
+    ports:
+      - "${LEARNER_WEB_PORT:-3000}:80"
+
+  platform-admin-web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/frontend-static.Dockerfile
+      args:
+        WORKSPACE_PATH: ${PLATFORM_ADMIN_WEB_WORKSPACE:-frontend/platform-admin-web}
+    ports:
+      - "${PLATFORM_ADMIN_WEB_PORT:-3001}:80"
+
+  institute-admin-web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/frontend-static.Dockerfile
+      args:
+        WORKSPACE_PATH: ${INSTITUTE_ADMIN_WEB_WORKSPACE:-frontend/institute-admin-web}
+    ports:
+      - "${INSTITUTE_ADMIN_WEB_PORT:-3002}:80"

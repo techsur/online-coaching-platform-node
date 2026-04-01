@@ -1,0 +1,381 @@
+{
+  "defaults": {
+    "branding": {
+      "appName": "White Label Learner App",
+      "primaryLabel": "LEARN",
+      "secondaryLabel": "Academy",
+      "tagline": "Learn smarter with a configurable coaching platform.",
+      "logoText": "LA",
+      "logoUrl": null,
+      "logoAssetPath": null,
+      "logoBackgroundColor": "#E3F2FD",
+      "logoForegroundColor": "#1565C0",
+      "supportEmail": "support@example.com",
+      "primaryColor": "#2196F3",
+      "accentColor": "#F59E0B",
+      "termsUrl": "https://example.com/terms",
+      "privacyUrl": "https://example.com/privacy",
+      "shareMessage": "Download our learner app and start preparing with us.",
+      "youtubeUrl": "https://www.youtube.com/",
+      "socialLinksUrl": "https://example.com/social"
+    },
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to continue your learning journey.",
+      "helpText": "For local development, any valid-looking email or 10-digit mobile number with a password will work.",
+      "rememberMeLabel": "Remember me",
+      "forgotPasswordLabel": "Forgot Password?",
+      "signInLabel": "Sign In",
+      "signUpPrompt": "Need an account? Contact support to enroll."
+    },
+    "user": {
+      "id": "learner_demo",
+      "name": "Demo Learner",
+      "email": "learner@example.com",
+      "phone": "+910000000000",
+      "avatarUrl": null
+    },
+    "goals": [
+      "NEET/JEE",
+      "UPSC",
+      "SSC",
+      "Banking",
+      "GATE"
+    ],
+    "selectedGoal": "NEET/JEE",
+    "drawerItems": [
+      {
+        "id": "home",
+        "title": "Home",
+        "iconKey": "home",
+        "actionType": "internal",
+        "tapMessage": "Already on home."
+      },
+      {
+        "id": "purchases",
+        "title": "Purchases",
+        "iconKey": "shopping_cart",
+        "actionType": "message",
+        "tapMessage": "Purchases screen will use the enrollment service next."
+      },
+      {
+        "id": "settings",
+        "title": "Settings",
+        "iconKey": "settings",
+        "actionType": "message",
+        "tapMessage": "Settings is ready for white-label profile preferences."
+      },
+      {
+        "id": "chat",
+        "title": "Chat",
+        "iconKey": "chat",
+        "badgeCount": 2,
+        "actionType": "message",
+        "tapMessage": "Doubt chat integration is queued."
+      },
+      {
+        "id": "rate",
+        "title": "Rate",
+        "iconKey": "star",
+        "actionType": "message",
+        "tapMessage": "Store rating deep-link can be configured per tenant."
+      },
+      {
+        "id": "share",
+        "title": "Share/Refer",
+        "iconKey": "share",
+        "actionType": "share_brand_message"
+      },
+      {
+        "id": "terms",
+        "title": "Terms & Conditions",
+        "iconKey": "description",
+        "actionType": "external_url",
+        "target": "{{branding.termsUrl}}"
+      },
+      {
+        "id": "logout",
+        "title": "Logout",
+        "iconKey": "logout",
+        "colorHex": "#DC2626",
+        "actionType": "logout"
+      }
+    ],
+    "bottomNavigation": [
+      {
+        "id": "home",
+        "title": "Home",
+        "iconKey": "home",
+        "actionType": "internal",
+        "tapMessage": "Already on home."
+      },
+      {
+        "id": "my-tests",
+        "title": "My Tests",
+        "iconKey": "assignment",
+        "actionType": "message",
+        "tapMessage": "My Tests screen will be connected in the next slice."
+      },
+      {
+        "id": "my-courses",
+        "title": "My Courses",
+        "iconKey": "menu_book",
+        "actionType": "message",
+        "tapMessage": "My Courses screen will be connected in the next slice."
+      },
+      {
+        "id": "notes",
+        "title": "Notes",
+        "iconKey": "library_books",
+        "actionType": "message",
+        "tapMessage": "Notes screen will open your downloadable materials."
+      },
+      {
+        "id": "notice",
+        "title": "Notice",
+        "iconKey": "notifications",
+        "actionType": "message",
+        "tapMessage": "Notice board screen will be connected in the next slice."
+      }
+    ],
+    "quickAccess": [
+      {
+        "id": "all-courses",
+        "title": "All Courses",
+        "iconKey": "menu_book",
+        "colorHex": "#2196F3",
+        "actionType": "message",
+        "tapMessage": "Course catalog integration will open here."
+      },
+      {
+        "id": "live-classes",
+        "title": "Live Classes",
+        "iconKey": "live_tv",
+        "colorHex": "#8E24AA",
+        "actionType": "message",
+        "tapMessage": "Live classes feed loaded from the backend service."
+      },
+      {
+        "id": "recorded-classes",
+        "title": "Recorded Classes",
+        "iconKey": "ondemand_video",
+        "colorHex": "#C0CA33",
+        "actionType": "message",
+        "tapMessage": "Recorded classes feed will be connected through content service."
+      },
+      {
+        "id": "test-series",
+        "title": "Test Series",
+        "iconKey": "assignment",
+        "colorHex": "#43A047",
+        "actionType": "message",
+        "tapMessage": "Test series integration is prepared for the next iteration."
+      },
+      {
+        "id": "daily-quiz",
+        "title": "Daily Quiz",
+        "iconKey": "quiz",
+        "colorHex": "#5C6BC0",
+        "actionType": "message",
+        "tapMessage": "Daily quiz module can be configured per tenant."
+      },
+      {
+        "id": "free-classes",
+        "title": "Free Classes",
+        "iconKey": "videocam",
+        "colorHex": "#EC407A",
+        "actionType": "message",
+        "tapMessage": "Free classes feed can be enabled per tenant."
+      },
+      {
+        "id": "notes",
+        "title": "Notes",
+        "iconKey": "newspaper",
+        "colorHex": "#FB8C00",
+        "actionType": "message",
+        "tapMessage": "Latest notes are coming from the learning content service."
+      },
+      {
+        "id": "downloads",
+        "title": "Downloads",
+        "iconKey": "download",
+        "colorHex": "#E53935",
+        "actionType": "message",
+        "tapMessage": "Downloads are backed by the content service."
+      },
+      {
+        "id": "store",
+        "title": "Store",
+        "iconKey": "store",
+        "colorHex": "#C0CA33",
+        "actionType": "message",
+        "tapMessage": "Commerce and store are configurable modules per tenant."
+      },
+      {
+        "id": "ask-doubts",
+        "title": "Ask Doubts",
+        "iconKey": "help",
+        "colorHex": "#009688",
+        "actionType": "message",
+        "tapMessage": "Ask Doubts is ready for support chat integration."
+      },
+      {
+        "id": "social-links",
+        "title": "Social Links",
+        "iconKey": "link",
+        "colorHex": "#FDD835",
+        "actionType": "external_url",
+        "target": "{{branding.socialLinksUrl}}"
+      },
+      {
+        "id": "youtube",
+        "title": "YouTube",
+        "iconKey": "video_collection",
+        "colorHex": "#E53935",
+        "actionType": "external_url",
+        "target": "{{branding.youtubeUrl}}"
+      }
+    ],
+    "banners": [
+      {
+        "id": "neet-patna",
+        "title": "NEET/JEE PATNA",
+        "subtitle": "OFFLINE BATCH",
+        "imageUrl": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1",
+        "tag": "Popular",
+        "originalPrice": "₹1,50,000",
+        "discountedPrice": "₹25,000",
+        "buttonText": "Enroll Now",
+        "backgroundColor": "#4A6572",
+        "textColor": "#FFFFFF",
+        "goal": "NEET/JEE"
+      },
+      {
+        "id": "upsc-foundation",
+        "title": "UPSC FOUNDATION",
+        "subtitle": "Complete GS Package",
+        "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8",
+        "tag": "Limited Offer",
+        "discountedPrice": "₹49,999",
+        "buttonText": "Book Now",
+        "backgroundColor": "#2E7D32",
+        "textColor": "#FFFFFF",
+        "goal": "UPSC"
+      },
+      {
+        "id": "free-crash-course",
+        "title": "FREE CRASH COURSE",
+        "subtitle": "7 DAYS FREE TRIAL",
+        "imageUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+        "tag": "Free",
+        "buttonText": "Start Free",
+        "backgroundColor": "#1565C0",
+        "textColor": "#FFFFFF"
+      }
+    ],
+    "notifications": [],
+    "notices": [],
+    "contentFallback": {
+      "featuredModules": [
+        "courses",
+        "live_classes",
+        "pdf_library",
+        "test_series"
+      ],
+      "liveClasses": [],
+      "materials": []
+    },
+    "labels": {
+      "goalSelectorTitle": "Select Goal",
+      "quickAccessTitle": "Quick Access",
+      "liveClassesTitle": "Upcoming Live Classes",
+      "materialsTitle": "Latest Materials",
+      "noticeBoardTitle": "Notice Board",
+      "searchTapMessage": "Search can be configured per tenant.",
+      "profileTapMessage": "Profile module will be connected to learner preferences next.",
+      "joinButtonLabel": "Join"
+    }
+  },
+  "tenants": {
+    "demo": {
+      "branding": {
+        "appName": "Prime Global Studies",
+        "primaryLabel": "PRIME",
+        "secondaryLabel": "Global Studies",
+        "tagline": "Live classes, notes, tests, and coaching in one learner app.",
+        "logoText": "P",
+        "logoBackgroundColor": "#E3F2FD",
+        "logoForegroundColor": "#1E88E5",
+        "supportEmail": "support@primeglobalstudies.com",
+        "shareMessage": "Join Prime Global Studies and prepare smarter with our learner app.",
+        "youtubeUrl": "https://www.youtube.com/@primeglobalstudies",
+        "socialLinksUrl": "https://primeglobalstudies.com/social"
+      },
+      "user": {
+        "id": "learner_prime_demo",
+        "name": "S K",
+        "email": "sk@gmail.com",
+        "phone": "+919999999999",
+        "avatarUrl": null
+      }
+    },
+    "sachinacademy": {
+      "branding": {
+        "appName": "Sachin Academy",
+        "primaryLabel": "SACHIN",
+        "secondaryLabel": "Academy",
+        "tagline": "Focused preparation with live teaching, PDFs, and practice.",
+        "logoText": "SA",
+        "logoBackgroundColor": "#FFF3E0",
+        "logoForegroundColor": "#EF6C00",
+        "supportEmail": "support@sachinacademy.classx.co.in",
+        "shareMessage": "Join Sachin Academy for live classes, PDFs, and test series.",
+        "youtubeUrl": "https://www.youtube.com/@sachinacademy",
+        "socialLinksUrl": "https://sachinacademy.classx.co.in/social"
+      },
+      "selectedGoal": "SSC",
+      "goals": [
+        "SSC",
+        "Banking",
+        "Railway",
+        "State Exams"
+      ],
+      "user": {
+        "id": "learner_sachin_demo",
+        "name": "Sachin Learner",
+        "email": "learner@sachinacademy.classx.co.in",
+        "phone": "+918888888888",
+        "avatarUrl": null
+      }
+    },
+    "rojgarwithankit": {
+      "branding": {
+        "appName": "Rojgar With Ankit",
+        "primaryLabel": "ROJGAR",
+        "secondaryLabel": "With Ankit",
+        "tagline": "Job-focused preparation for current affairs and government exams.",
+        "logoText": "RA",
+        "logoBackgroundColor": "#E8F5E9",
+        "logoForegroundColor": "#2E7D32",
+        "supportEmail": "support@rojgarwithankit.co.in",
+        "shareMessage": "Prepare for jobs and government exams with Rojgar With Ankit.",
+        "youtubeUrl": "https://www.youtube.com/@rojgarwithankit",
+        "socialLinksUrl": "https://rojgarwithankit.co.in/social"
+      },
+      "selectedGoal": "Govt Jobs",
+      "goals": [
+        "Govt Jobs",
+        "Current Affairs",
+        "Reasoning",
+        "GK"
+      ],
+      "user": {
+        "id": "learner_ankit_demo",
+        "name": "Ankit Learner",
+        "email": "learner@rojgarwithankit.co.in",
+        "phone": "+917777777777",
+        "avatarUrl": null
+      }
+    }
+  }
+}

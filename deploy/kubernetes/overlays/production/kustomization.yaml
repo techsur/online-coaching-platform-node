@@ -1,0 +1,79 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+configMapGenerator:
+  - name: platform-runtime-config
+    behavior: create
+    envs:
+      - runtime.env
+secretGenerator:
+  - name: platform-runtime-secrets
+    behavior: create
+    envs:
+      - runtime.secrets.env
+generatorOptions:
+  disableNameSuffixHash: true
+images:
+  - name: registry.example.com/ocp/learner-web
+    newName: registry.example.com/ocp/learner-web
+    newTag: stable
+  - name: registry.example.com/ocp/platform-admin-web
+    newName: registry.example.com/ocp/platform-admin-web
+    newTag: stable
+  - name: registry.example.com/ocp/institute-admin-web
+    newName: registry.example.com/ocp/institute-admin-web
+    newTag: stable
+  - name: registry.example.com/ocp/learner-bff
+    newName: registry.example.com/ocp/learner-bff
+    newTag: stable
+  - name: registry.example.com/ocp/platform-admin-bff
+    newName: registry.example.com/ocp/platform-admin-bff
+    newTag: stable
+  - name: registry.example.com/ocp/institute-admin-bff
+    newName: registry.example.com/ocp/institute-admin-bff
+    newTag: stable
+  - name: registry.example.com/ocp/mobile-bff
+    newName: registry.example.com/ocp/mobile-bff
+    newTag: stable
+  - name: registry.example.com/ocp/api-gateway
+    newName: registry.example.com/ocp/api-gateway
+    newTag: stable
+  - name: registry.example.com/ocp/identity-service
+    newName: registry.example.com/ocp/identity-service
+    newTag: stable
+  - name: registry.example.com/ocp/account-service
+    newName: registry.example.com/ocp/account-service
+    newTag: stable
+  - name: registry.example.com/ocp/tenant-management-service
+    newName: registry.example.com/ocp/tenant-management-service
+    newTag: stable
+  - name: registry.example.com/ocp/course-catalog-service
+    newName: registry.example.com/ocp/course-catalog-service
+    newTag: stable
+  - name: registry.example.com/ocp/learning-content-service
+    newName: registry.example.com/ocp/learning-content-service
+    newTag: stable
+  - name: registry.example.com/ocp/live-class-service
+    newName: registry.example.com/ocp/live-class-service
+    newTag: stable
+  - name: registry.example.com/ocp/enrollment-service
+    newName: registry.example.com/ocp/enrollment-service
+    newTag: stable
+  - name: registry.example.com/ocp/billing-service
+    newName: registry.example.com/ocp/billing-service
+    newTag: stable
+  - name: registry.example.com/ocp/notification-service
+    newName: registry.example.com/ocp/notification-service
+    newTag: stable
+  - name: registry.example.com/ocp/tenant-access-service
+    newName: registry.example.com/ocp/tenant-access-service
+    newTag: stable
+  - name: registry.example.com/ocp/reporting-analytics-service
+    newName: registry.example.com/ocp/reporting-analytics-service
+    newTag: stable
+  - name: registry.example.com/ocp/search-indexing-service
+    newName: registry.example.com/ocp/search-indexing-service
+    newTag: stable
+patches:
+  - path: ingress-patch.yaml

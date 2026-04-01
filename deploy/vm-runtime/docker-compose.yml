@@ -1,0 +1,131 @@
+version: "3.9"
+
+x-runtime-service: &runtime-service
+  restart: unless-stopped
+  env_file:
+    - ../../config/runtime/vm-runtime.env
+  networks:
+    - platform
+
+services:
+  vm-edge-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    env_file:
+      - ../../config/runtime/vm-runtime.env
+    volumes:
+      - ../../infra/ingress/nginx/vm-runtime.conf.template:/etc/nginx/templates/default.conf.template:ro
+    ports:
+      - "${VM_EDGE_HTTP_PORT:-80}:80"
+    depends_on:
+      - learner-web
+      - platform-admin-web
+      - institute-admin-web
+      - learner-bff
+      - platform-admin-bff
+      - institute-admin-bff
+    networks:
+      - platform
+
+  learner-web:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/learner-web:${IMAGE_TAG}
+    expose: ["80"]
+
+  platform-admin-web:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/platform-admin-web:${IMAGE_TAG}
+    expose: ["80"]
+
+  institute-admin-web:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/institute-admin-web:${IMAGE_TAG}
+    expose: ["80"]
+
+  learner-bff:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/learner-bff:${IMAGE_TAG}
+    expose: ["8093"]
+
+  platform-admin-bff:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/platform-admin-bff:${IMAGE_TAG}
+    expose: ["8095"]
+
+  institute-admin-bff:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/institute-admin-bff:${IMAGE_TAG}
+    expose: ["8096"]
+
+  mobile-bff:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/mobile-bff:${IMAGE_TAG}
+    expose: ["8094"]
+
+  api-gateway:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/api-gateway:${IMAGE_TAG}
+    expose: ["9090"]
+
+  identity-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/identity-service:${IMAGE_TAG}
+    expose: ["8081"]
+
+  account-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/account-service:${IMAGE_TAG}
+    expose: ["8082"]
+
+  tenant-management-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/tenant-management-service:${IMAGE_TAG}
+    expose: ["8083"]
+
+  course-catalog-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/course-catalog-service:${IMAGE_TAG}
+    expose: ["8084"]
+
+  learning-content-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/learning-content-service:${IMAGE_TAG}
+    expose: ["8085"]
+
+  live-class-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/live-class-service:${IMAGE_TAG}
+    expose: ["8086"]
+
+  enrollment-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/enrollment-service:${IMAGE_TAG}
+    expose: ["8087"]
+
+  billing-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/billing-service:${IMAGE_TAG}
+    expose: ["8088"]
+
+  notification-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/notification-service:${IMAGE_TAG}
+    expose: ["8089"]
+
+  tenant-access-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/tenant-access-service:${IMAGE_TAG}
+    expose: ["8090"]
+
+  reporting-analytics-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/reporting-analytics-service:${IMAGE_TAG}
+    expose: ["8091"]
+
+  search-indexing-service:
+    <<: *runtime-service
+    image: ${IMAGE_REGISTRY}/search-indexing-service:${IMAGE_TAG}
+    expose: ["8092"]
+
+networks:
+  platform:

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.vite/
+.turbo/
+.DS_Store
+coverage/
+.env
+*.log
+.idea/
+*.iml
+.dart_tool/
+.flutter-plugins-dependencies
+scripts/windows/runtime/logs/
+scripts/windows/runtime/pids/

@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: online-coaching-platform
+resources:
+  - namespace.yaml
+  - platform-workloads.yaml
+  - ingress.yaml
+commonLabels:
+  app.kubernetes.io/part-of: online-coaching-platform
+generatorOptions:
+  disableNameSuffixHash: true

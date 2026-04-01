@@ -1,0 +1,55 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: platform-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: superadmin.lms.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: platform-admin-bff
+                port:
+                  number: 8095
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: platform-admin-web
+                port:
+                  number: 80
+    - host: "*.lms.example.com"
+      http:
+        paths:
+          - path: /admin/api
+            pathType: Prefix
+            backend:
+              service:
+                name: institute-admin-bff
+                port:
+                  number: 8096
+          - path: /admin
+            pathType: Prefix
+            backend:
+              service:
+                name: institute-admin-web
+                port:
+                  number: 80
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: learner-bff
+                port:
+                  number: 8093
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: learner-web
+                port:
+                  number: 80

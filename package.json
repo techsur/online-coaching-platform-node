@@ -1,0 +1,49 @@
+{
+  "name": "online-coaching-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "White-label multi-tenant LMS SaaS for coaching businesses.",
+  "workspaces": [
+    "frontend/*",
+    "mobile/*",
+    "backend/edge/*",
+    "backend/experience-apis/*",
+    "backend/domain-services/*",
+    "platform-libraries/*"
+  ],
+  "scripts": {
+    "bootstrap:db": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\local-dev\\bootstrap-db.ps1",
+    "bootstrap:db:schemas": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\local-dev\\bootstrap-db-schemas.ps1",
+    "run:backend": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\local-dev\\run-backend.ps1",
+    "run:frontend": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\local-dev\\run-frontend.ps1",
+    "start:local:sequence": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\local-dev\\start-local-platform.ps1",
+    "status:local": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\local-dev\\status-local-platform.ps1",
+    "stop:local": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\local-dev\\stop-local-platform.ps1",
+    "build:all": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\workspace\\build-all.ps1",
+    "test:all": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\windows\\workspace\\run-tests.ps1",
+    "dev:learner-web": "npm --workspace frontend/learner-web run dev",
+    "dev:platform-admin-web": "npm --workspace frontend/platform-admin-web run dev",
+    "dev:institute-admin-web": "npm --workspace frontend/institute-admin-web run dev",
+    "dev:api-gateway": "npm --workspace backend/edge/api-gateway run dev",
+    "dev:learner-bff": "npm --workspace backend/experience-apis/learner-bff run dev",
+    "dev:platform-admin-bff": "npm --workspace backend/experience-apis/platform-admin-bff run dev",
+    "dev:institute-admin-bff": "npm --workspace backend/experience-apis/institute-admin-bff run dev",
+    "dev:mobile-bff": "npm --workspace backend/experience-apis/mobile-bff run dev",
+    "dev:tenant-management-service": "npm --workspace backend/domain-services/tenant-management-service run dev",
+    "dev:learning-content-service": "npm --workspace backend/domain-services/learning-content-service run dev",
+    "dev:live-class-service": "npm --workspace backend/domain-services/live-class-service run dev",
+    "mode:local-static": "docker compose --env-file config/runtime/local-static.env -f deploy/local-static/docker-compose.yml up --build",
+    "mode:local-runtime": "docker compose --env-file config/runtime/local-runtime.env -f deploy/local-runtime/docker-compose.yml up --build",
+    "mode:vm-runtime": "docker compose --env-file config/runtime/vm-runtime.env -f deploy/vm-runtime/docker-compose.yml up -d",
+    "mode:k8s:development": "kubectl apply -k deploy/kubernetes/overlays/development",
+    "mode:k8s:production": "kubectl apply -k deploy/kubernetes/overlays/production"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
